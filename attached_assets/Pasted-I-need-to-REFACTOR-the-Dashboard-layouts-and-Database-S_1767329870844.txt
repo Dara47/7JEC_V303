@@ -1,0 +1,48 @@
+I need to REFACTOR the Dashboard layouts and Database Schema to meet specific business requirements.
+**Constraint:** DO NOT break the existing Authentication (Login) flow. Keep `AuthContext` as is.
+
+**1. Database Schema Updates (Firestore):**
+* **Users (`users` collection):**
+    * Add fields: `nickname` (string), `age` (number), `location` (string - mainly for teachers).
+    * Add `assignedTeacherId` (string) to Student documents (to link who teaches them).
+    * Add `googleMeetLink` (string) specific to the user.
+    * Remove `phoneNumber` requirement from forms.
+* **System Settings (`settings/system_config`):**
+    * Add `adminNote` (string) for the "Rules/Remarks" box.
+    * Keep `lineId` and `qrCodeImage`.
+* **Attendance Logs (`login_logs` collection):**
+    * New collection to store login timestamps (Student/Teacher Login = Check-in).
+
+**2. Admin Panel Updates:**
+* **User Management:** Update "Add/Edit" forms to include Nickname, Age, Location, and Google Meet Link. Remove Phone Number.
+* **System Settings:** Add a text area to edit the "Admin Note / Rules" (Rule 1-12).
+
+**3. Student Dashboard (`app/student/page.tsx`) - COMPLETE REDESIGN:**
+* **Logic:**
+    * On mount: Auto-save a document to `login_logs` with `{userId, role, timestamp}` (Attendance Check).
+    * Fetch `assignedTeacher` details.
+* **Layout (Sections):**
+    * **Profile Card:** Show Student Info (Name, Nickname, Age) AND Teacher Info (Name, Nickname, Age, Location).
+    * **Course Status:** Progress Bar (Used / Total Credits). Show "Current Class #X", "Remaining: Y".
+    * **Schedule:** Show Next Class Date/Time.
+    * **Action Buttons:**
+        * [Enter Google Meet] (Use the link from Student profile or Teacher profile).
+        * [Contact Admin Line] (Link to Line ID).
+        * [Request Leave].
+    * **Admin Note:** Display the text from `settings/system_config`.
+    * **Alert:** If the next class is within 15 minutes, show a blinking "Class Starting Soon" banner.
+
+**4. Teacher Dashboard (`app/teacher/page.tsx`) - COMPLETE REDESIGN:**
+* **Logic:** Auto-log attendance on mount.
+* **Layout:**
+    * **My Students List:** Card for each assigned student showing:
+        * Student Name, Nickname, Age.
+        * Progress (Class X/Total).
+        * Next Class Time.
+    * **Action Buttons:** [Enter Meet], [Contact Admin], [Request Leave].
+    * **Admin Note:** Display rules.
+
+**5. Notification Logic:**
+* Implement a frontend check: Compare `nextClassTime` with `currentTime`. If diff < 15 mins, show alert UI.
+
+Please proceed with this refactoring while keeping the app buildable.

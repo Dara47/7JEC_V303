@@ -1,0 +1,20 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz
+
+# Secrets — never commit
+.env
+serviceAccountKey.json
+
+# Local backup/repair outputs
+repair_report_*.json
+cleanup_report_*.json
+backup_*/
+
+# Replit local state
+.local/
+.replit
+replit.md

@@ -1,0 +1,47 @@
+The user wants a complete redesign of the **Student Dashboard** (`app/student/page.tsx`) to be a single "All-in-One" information center.
+
+**1. Data & Logic Updates:**
+* **Course Logic:** Assume a standard course has **20 Credits**.
+    * Calculate: `Used Credits` = 20 - `currentCredits`.
+    * Display: "Class [Used]/20" and "Remaining: [currentCredits]".
+* **Teacher Info:** Fetch the teacher assigned to this student (Admin must assign a teacher in User Management).
+* **Meeting Link:** Add a `meetingLink` field to the student's profile.
+    * **Action:** Update `app/admin/users/page.tsx` (User Management) to allow Admin to input/edit the "Google Meet Link" for each student.
+
+**2. Student Dashboard UI Layout:**
+Create a clean, modern layout with these sections:
+
+* **Section A: My Class Status**
+    * Teacher Name (e.g., "Teacher: John").
+    * Next Class Date/Time.
+    * **Big Button:** "Enter Class (Google Meet)" (Open `meetingLink` or show "Link not set").
+
+* **Section B: Course Progress**
+    * Progress Bar showing X out of 20 classes.
+    * Text: "Currently Class: X | Remaining: Y classes".
+
+* **Section C: Quick Menu (Grid Layout)**
+    * [QR Payment] -> Opens Payment/QR Modal.
+    * [Line Contact] -> Opens Line URL.
+    * [Request Leave] -> Opens Leave Modal.
+    * [Inbox/SMS] -> Opens Contact Admin page.
+
+* **Section D: Rules & Regulations (Important)**
+    * Create a distinct box/card titled "💁‍♀️ กฏปฏิบัติร่วมกันระหว่างครู-นักเรียน (Rules)".
+    * Include the following text EXACTLY (use bullet points or numbered list):
+    
+    1. กรุณาอย่าเรียน-สอนเกินคอร์สโดยไม่ยืนยันเรียนต่อนะคะ (Do not teach over a course without comfirm continue)
+    2. เพื่อให้ครูเตรียมแผนการสอนและล้อคเวลาสอนต่อเนื่อง กรุณาแจ้งแอดมินและชำระลงทะเบียนต่อคอร์สก่อนที่คอร์สเดิมจะหมดลง
+    3. นักเรียน ลงทะเบียนเรียน ครบ 3 คอร์สขึ้นไป ขอรับใบ certificate จากสถาบัน กรุณาแจ้งแอดมิน
+    4. เรียนผ่าน Google Meet นะคะ เมื่อถึงเวลาเรียน สามารถเข้าลิ้งก์เดิมได้ทุกคาบเลยค่ะ
+    5. กรณีที่เข้าเรียนแล้ว หาก 2-3 นาที ยังไม่พบครู โปรดแจ้งแอดมิน เพื่อดำเนินการติดตามครูให้นะคะ
+    6. นักเรียนหรือครู แจ้งลาในระบบมากกว่า 4 ชม = ไม่หักคาบเรียน
+    7. ครูเข้าสายเกิน 10 นาที = นักเรียนได้คาบฟรีเพิ่ม 1 คาบ
+    8. นักเรียนเข้าสายเกิน 20 นาที = ครูปิดห้องเรียนหักคาบเรียนตามปกติ
+    9. นร.ลาเรียนต่อเนื่อง 3 คาบขออนุญาตหัก +1 คาบ เพื่อล็อคเวลาผู้สอนเดิม
+    10. เนื่องจากมีการเรียนการสอนหลายร้อยคนในเวลาเดียวกันแอดมิน ขออนุญาตไม่มีการแจ้งเตือนให้เข้าเรียนภายในวัน แนะนำให้ผู้เรียนและครูบันทึกแจ้งเตือนจากนาฬิกาปลุกมือถือหรือบันทึกการแจ้งเตือนอื่นๆค่ะ
+    11. สถาบันขอสงวนสิทธิ์ในการเปลี่ยนแปลงเวลาเรียนหรือครูผู้สอนตามความเหมาะสม เนื่องจากเป็นการเรียนสด และอาจมีเหตุต้องปรับเปลี่ยน โยกย้ายครู ตามเหตุเฉพาะบุคคลเกิดขึ้นในระหว่างคอร์สเรียน โดยจะมีการแจ้งสอบถามความคิดเห็นผู้เรียนก่อนการเปลี่ยนแปลงทุกครั้งค่ะ
+    12. บริษัทขอสงวนสิทธิ์ในการคืนเงินที่ผู้เรียนไม่ได้เข้าเรียนในกรณีดังกล่าวเบื้องต้นนะคะ
+    (Footer: สถาบันสอนภาษา 7J English Center)
+
+Please implement this new dashboard design.
