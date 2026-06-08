@@ -18,3 +18,7 @@ backup_*/
 .local/
 .replit
 replit.md
+
+# Local env files with secrets
+client/.env.local
+client/.env
